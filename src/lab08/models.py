@@ -84,7 +84,7 @@ def student_age(rec, today=None):
     вычисление возраста
     Args:
         rec: словарь с данными
-        today: дата, в которую нужно узнать возраст defaults: datetime.today()
+        today: дата, в которую нужно узнать возраст defaults: None
     Returns:
         количество лет
     Raises: ValueError

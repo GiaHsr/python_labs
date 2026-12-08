@@ -37,6 +37,6 @@ def students_from_json(path):
         try:
             students.append(student_from_dict(j))
         except ValueError as e:
-            raise ValueError(f"Запись номер {i}: {e}")
+            raise ValueError(f"запись номер {i}: {e}")
 
     return students
