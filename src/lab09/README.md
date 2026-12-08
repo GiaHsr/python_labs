@@ -48,7 +48,7 @@ python3 -m src.lab09.cli_students --db data/lab09/students.csv remove --fio "С�
 ```
 удалено 1 записей
 ```
-- **update_student(path, fio: str, **fields) -> bool — обновление существующей записи** <br>
+- __update_student(path, fio: str, **fields) -> bool — обновление существующей записи__ <br>
 пример запуска:
 ```
 python3 -m src.lab09.cli_students --db data/lab09/students.csv update --fio "Радикова САмира" --gpa 5.0 --group "БИВТ-26-6-18" 
