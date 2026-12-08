@@ -118,4 +118,3 @@ def update_student(path, fio, **fields):
             return True
 
     return False
-

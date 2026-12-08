@@ -23,7 +23,7 @@ def students_from_json(path):
         список словарей
     Raises:
         1 файл должен быть списком
-        2 запись №{i}: {e}
+        2 запись номер {i}: {e}
     '''
     with Path(path).open("r", encoding="utf-8") as f:
         data = json.load(f)
@@ -37,6 +37,6 @@ def students_from_json(path):
         try:
             students.append(student_from_dict(j))
         except ValueError as e:
-            raise ValueError(f"Запись №{i}: {e}")
+            raise ValueError(f"Запись номер {i}: {e}")
 
     return students

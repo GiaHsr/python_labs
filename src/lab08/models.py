@@ -30,13 +30,13 @@ def validate_student(rec):
         2 лишний ключ
         3 не хватает ключа
         4 ФИО должно быть строкой
-        5 Группа должна быть строкой
-        6 Пустая строка ФИО
-        7 Пустая строка группы
+        5 группа должна быть строкой
+        6 пустая строка ФИО
+        7 пустая строка группы
         8 ДР не строка
-        9 Такой даты не существует
-        10 Неверный формат даты
-        11 Дата рождения не может быть в будущем
+        9 такой даты не существует
+        10 неверный формат даты
+        11 дата рождения не может быть в будущем
         12 gpa - недопустимый тип данных
         13 gpa не входит в допустимые рамки значений
     '''
@@ -88,7 +88,7 @@ def student_age(rec, today=None):
     Returns:
         количество лет
     Raises: ValueError
-        даты не существует
+        даты не существует 2 шт
     '''
     if not today:
         today = datetime.today()
@@ -96,14 +96,14 @@ def student_age(rec, today=None):
         try:
             today = datetime.strptime(today, "%Y-%m-%d")
         except ValueError:
-            raise ValueError(f"даты {today} не существует")
+            raise ValueError(f"даты 'сегодня' {today} не существует")
 
     
     birthdate = rec["birthdate"]
     try:
         datetime.strptime(birthdate, "%Y-%m-%d")
     except ValueError:
-        raise ValueError(f"переданной даты {birthdate} не существует")
+        raise ValueError(f"даты рождения {birthdate} не существует")
 
     dr = datetime.strptime(birthdate, "%Y-%m-%d")
     age = today.year - dr.year
@@ -168,6 +168,8 @@ def student_from_dict(d):
         4 gpa невозможно преобразовать в число
         '''
     ans = {}
+    if not isinstance(d, dict):
+        raise ValueError("ввели не словарь")
     for i in STUDENT_FIELDS:
         if not i in d:
             raise ValueError(f"не хватает данных, нет {i}")
