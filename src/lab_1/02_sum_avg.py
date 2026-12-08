@@ -1,8 +1,13 @@
-print('a:', end = ' ')
-a = float(input().replace(',', '.'))
 
-print('b:', end = ' ')
-b = float(input().replace(',', '.'))
 
-print('sum=', "{:.2f}".format(a + b), end = '; ')
-print('avg=', '{:.2f}'.format((a + b)/2))
+def sum_two_digits(a:int, b:int) -> int:
+    """
+        RETURN sum of two digits from input
+
+    """
+
+    return a + b
+
+a = int(input())
+b = int(input())
+sum_two_digits(a, b)
