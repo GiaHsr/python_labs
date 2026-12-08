@@ -63,4 +63,4 @@ python3 -m src.lab09.cli_students --db data/lab09/students.csv update --fio "Р�
 - **list [--sort fio|gpa]**
 - **find --q <подстрока>**
 - **remove --fio ... — печатает, сколько удалено**
-- **update --fio ... [--gpa ...] [--group ...] [--birthdate ...]**s
+- **update --fio ... [--gpa ...] [--group ...] [--birthdate ...]**
