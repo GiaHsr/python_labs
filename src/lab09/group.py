@@ -4,6 +4,11 @@ from src.lab08.models import STUDENT_FIELDS, student_from_dict, validate_student
 
 
 def ensure_storage(path):
+    '''
+    cоздает csv с заголовком STUDENT_FIELDS
+    Args:
+        path: путь к файлику
+    '''
     if not path.exists():
         with Path(path).open("w", newline="", encoding="utf-8") as f:
             w = csv.writer(f)
@@ -11,6 +16,11 @@ def ensure_storage(path):
 
 
 def load_students(path):
+    '''
+    читает из scv файлика
+    Args:
+        path: путь к файлику
+    '''
     rows = []
     with Path(path).open("r", newline="", encoding="utf-8") as f:
         reader = csv.DictReader(f)
@@ -30,6 +40,12 @@ def load_students(path):
 
 
 def save_students(path, students):
+    '''
+    перезаписывает файл
+    Args:
+        path: путь к файлику
+        students: список словарей - студенты
+    '''
     ans = []
     for i in students:
         try:
@@ -46,6 +62,14 @@ def save_students(path, students):
 
 
 def list_students(path, sort_by=None):
+    '''
+    возвращает список студентов и сортирует его при надобности
+    Args:
+        path: путь к файлу
+        sort_by: параметр сортировки
+    Raises: ValueError
+        неверный параметр сортировки
+    '''
     students = load_students(path)
     if sort_by not in (None, "fio", "gpa"):
         raise ValueError(f"неверный параметр сортировки")
@@ -58,6 +82,14 @@ def list_students(path, sort_by=None):
 
 
 def add_student(path, student):
+    '''
+    добавление студента
+    Args:
+        path: путь к файлу
+        student: словарь студент
+    Raises: ValueError
+        такой студент уже есть
+    '''
     validate_student(student)
     students = load_students(path)
 
@@ -70,6 +102,14 @@ def add_student(path, student):
 
 
 def find_students(path, substr):
+    '''
+    поиск подстроки в ФИО
+    Args:
+        path: путь к файлу
+        substr: искомая подстрока
+    Raises:
+        substr должнo быть строкой
+    '''
     rows = load_students(path)
 
     if not isinstance(substr, str):
@@ -79,6 +119,15 @@ def find_students(path, substr):
 
 
 def remove_student(path, fio):
+    '''
+    удаить студента по фио
+    Args:            
+        path: путь к файлу
+        fio: фио искомого студента
+    Raises:
+        не ввели фио
+        фио не строка
+    '''
     rows = load_students(path)
     ans = 0
     if len(fio.strip()) == 0:
@@ -100,6 +149,18 @@ def remove_student(path, fio):
 
 
 def update_student(path, fio, **fields):
+    '''
+    обновить существующую запись
+    Args:            
+        path: путь к файлу
+        fio: фио искомого студента
+        **fields: данные для обновления
+    Raises:
+        ValueError
+            не ввели фио
+            фио не строка
+        KeyError
+    '''
     if len(fio.strip()) == 0:
         raise ValueError("не ввели фио")
     if not isinstance(fio, str):

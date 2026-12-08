@@ -46,6 +46,8 @@ print(format_student(student))
 
 - student_to_dict(rec: dict) -> dict - копия записи
 - student_from_dict(d: dict) -> dict - десериализация
+
+
 пример запуска:
 ```
 std = {
