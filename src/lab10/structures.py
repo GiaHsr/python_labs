@@ -84,9 +84,3 @@ def queue_peek(q: deque) -> Any | None:
     if queue_is_empty(q):
          return None
     return q[0]
-
-
-print(is_balanced("{(])}"))
-print(is_balanced("{{[]}[]}"))
-print(is_balanced(""))
-print(is_balanced("[]"))
